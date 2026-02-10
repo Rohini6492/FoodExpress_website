@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodExpress - Category</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa; }
+.navbar-brand { font-weight: bold; color: #ff4b2b !important; }
+.card img { height: 150px; object-fit: cover; }
+footer { background-color: #343a40; color: white; padding: 20px 0; margin-top:50px; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">FoodExpress</a>
+    <div class="collapse navbar-collapse justify-content-end">
+      <a href="index.html" class="btn btn-warning me-2">Home</a>
+      <a href="cart.html" class="btn btn-danger">View Cart</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-5">
+<h2 class="mb-4" id="categoryTitle"></h2>
+<div class="row g-4" id="itemsContainer"></div>
+</div>
+
+<footer class="text-center">
+<p>&copy; 2026 FoodExpress. All rights reserved.</p>
+</footer>
+
+<script>
+// Categories data
+const categories = {
+    "Indian":[
+        {name:"Paneer Butter Masala", price:250, img:"https://images.unsplash.com/photo-1604908177523-9a7de7f0d69a?auto=format&fit=crop&w=800&q=80"},
+        {name:"Dal Makhani", price:200, img:"https://images.unsplash.com/photo-1603071589878-1f3d5b6c0f83?auto=format&fit=crop&w=800&q=80"},
+        {name:"Biryani", price:300, img:"https://images.unsplash.com/photo-1604908177525-7f9c6e1b7f83?auto=format&fit=crop&w=800&q=80"},
+        {name:"Tandoori Roti", price:50, img:"https://images.unsplash.com/photo-1606788075760-9c7a6c1b9fbc?auto=format&fit=crop&w=800&q=80"},
+        {name:"Samosa", price:30, img:"https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=800&q=80"}
+    ],
+    "Chinese":[
+        {name:"Fried Rice", price:180, img:"https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=800&q=80"},
+        {name:"Noodles", price:200, img:"https://images.unsplash.com/photo-1604908177523-9a7de7f0d69a?auto=format&fit=crop&w=800&q=80"},
+        {name:"Manchurian", price:220, img:"https://images.unsplash.com/photo-1603071589878-1f3d5b6c0f83?auto=format&fit=crop&w=800&q=80"},
+        {name:"Spring Roll", price:120, img:"https://images.unsplash.com/photo-1604908177525-7f9c6e1b7f83?auto=format&fit=crop&w=800&q=80"},
+        {name:"Chow Mein", price:200, img:"https://images.unsplash.com/photo-1606788075760-9c7a6c1b9fbc?auto=format&fit=crop&w=800&q=80"}
+    ],
+    "Desserts":[
+        {name:"Gulab Jamun", price:120, img:"https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=800&q=80"},
+        {name:"Ice Cream", price:150, img:"https://images.unsplash.com/photo-1604908177523-9a7de7f0d69a?auto=format&fit=crop&w=800&q=80"},
+        {name:"Brownie", price:180, img:"https://images.unsplash.com/photo-1603071589878-1f3d5b6c0f83?auto=format&fit=crop&w=800&q=80"},
+        {name:"Cupcake", price:120, img:"https://images.unsplash.com/photo-1604908177525-7f9c6e1b7f83?auto=format&fit=crop&w=800&q=80"},
+        {name:"Cheesecake", price:200, img:"https://images.unsplash.com/photo-1606788075760-9c7a6c1b9fbc?auto=format&fit=crop&w=800&q=80"}
+    ],
+    "Healthy":[
+        {name:"Salad", price:150, img:"https://images.unsplash.com/photo-1604908177523-9a7de7f0d69a?auto=format&fit=crop&w=800&q=80"},
+        {name:"Smoothie", price:200, img:"https://images.unsplash.com/photo-1603071589878-1f3d5b6c0f83?auto=format&fit=crop&w=800&q=80"},
+        {name:"Grilled Veggies", price:220, img:"https://images.unsplash.com/photo-1604908177525-7f9c6e1b7f83?auto=format&fit=crop&w=800&q=80"},
+        {name:"Fruit Bowl", price:180, img:"https://images.unsplash.com/photo-1606788075760-9c7a6c1b9fbc?auto=format&fit=crop&w=800&q=80"},
+        {name:"Protein Shake", price:200, img:"https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=800&q=80"}
+    ]
+};
+
+// Get category from URL
+const params = new URLSearchParams(window.location.search);
+const categoryName = params.get("name") || "Indian";
+document.getElementById("categoryTitle").innerText = categoryName;
+
+// Render items
+const container = document.getElementById("itemsContainer");
+categories[categoryName].forEach(item=>{
+    const div = document.createElement("div");
+    div.className = "col-md-4 col-sm-6";
+    div.innerHTML = `
+        <div class="card shadow-sm">
+            <img src="${item.img}" class="card-img-top" alt="${item.name}">
+            <div class="card-body">
+                <h6>${item.name}</h6>
+                <p>₹${item.price}</p>
+                <button class="btn btn-danger" onclick='addToCart(${JSON.stringify(item)})'>Add to Cart</button>
+            </div>
+        </div>`;
+    container.appendChild(div);
+});
+
+// Add to Cart function
+function addToCart(item){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let exist = cart.find(i => i.name === item.name);
+    if(exist){
+        exist.quantity += 1;
+    } else {
+        item.quantity = 1;
+        cart.push(item);
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(item.name + " added to cart!");
+}
+</script>
+
+</body>
+</html>

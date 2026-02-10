@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodExpress - Checkout</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa; }
+.navbar-brand { font-weight: bold; color: #ff4b2b !important; }
+footer { background-color: #343a40; color: white; padding: 20px 0; margin-top:50px; }
+.card img { height: 80px; object-fit: cover; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">FoodExpress</a>
+    <div class="collapse navbar-collapse justify-content-end">
+      <a href="menu.html" class="btn btn-danger">Back to Menu</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-5">
+<h2 class="mb-4">Checkout</h2>
+
+<div class="row">
+    <!-- Cart Summary -->
+    <div class="col-md-6">
+        <h4>Order Summary</h4>
+        <div id="cartSummary"></div>
+        <h5 class="mt-3">Total: ₹<span id="totalAmount">0</span></h5>
+    </div>
+
+    <!-- Delivery & Payment -->
+    <div class="col-md-6">
+        <h4>Delivery Details</h4>
+        <form id="checkoutForm">
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="fullName" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Phone</label>
+                <input type="tel" class="form-control" id="phone" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Address</label>
+                <textarea class="form-control" id="address" rows="2" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Payment Method</label>
+                <select class="form-select" id="paymentMethod" required>
+                    <option value="">Select Payment</option>
+                    <option value="Cash on Delivery">Cash on Delivery</option>
+                    <option value="Card">Card Payment</option>
+                    <option value="UPI">UPI</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success btn-lg">Pay & Confirm</button>
+        </form>
+    </div>
+</div>
+</div>
+
+<footer class="text-center">
+<p>&copy; 2026 FoodExpress. All rights reserved.</p>
+</footer>
+
+<script>
+// Load cart
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const cartSummary = document.getElementById("cartSummary");
+const totalAmount = document.getElementById("totalAmount");
+
+// Render cart summary
+function renderCartSummary(){
+    cartSummary.innerHTML = "";
+    if(cart.length === 0){
+        cartSummary.innerHTML = "<p>Your cart is empty!</p>";
+        totalAmount.innerText = "0";
+        return;
+    }
+
+    let total = 0;
+    cart.forEach(item=>{
+        total += item.price * item.quantity;
+        const div = document.createElement("div");
+        div.className = "card mb-2 p-2";
+        div.innerHTML = `
+            <div class="d-flex align-items-center">
+                <img src="${item.img}" class="me-3" width="60" alt="${item.name}">
+                <div>
+                    <h6>${item.name}</h6>
+                    <p class="mb-0">₹${item.price} x ${item.quantity} = ₹${item.price * item.quantity}</p>
+                </div>
+            </div>
+        `;
+        cartSummary.appendChild(div);
+    });
+    totalAmount.innerText = total;
+}
+
+renderCartSummary();
+
+// Checkout form submit
+document.getElementById("checkoutForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(cart.length === 0){
+        alert("Your cart is empty!");
+        return;
+    }
+    const name = document.getElementById("fullName").value;
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+    const address = document.getElementById("address").value;
+    const payment = document.getElementById("paymentMethod").value;
+
+    if(!name || !email || !phone || !address || !payment){
+        alert("Please fill all fields and select payment method!");
+        return;
+    }
+
+    // Confirm order
+    alert(`Thank you ${name}! Your order is confirmed.\nPayment Method: ${payment}\nTotal Amount: ₹${totalAmount.innerText}`);
+
+    // Clear cart and redirect
+    localStorage.removeItem("cart");
+    window.location.href = "index.html";
+});
+</script>
+
+</body>
+</html>

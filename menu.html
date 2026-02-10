@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodExpress - Menu</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa; }
+.navbar-brand { font-weight: bold; color: #ff4b2b !important; }
+.hero { background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1350&q=80') no-repeat center center; background-size: cover; height: 40vh; display: flex; align-items: center; justify-content: center; color: white; text-shadow: 2px 2px 5px rgba(0,0,0,0.7); text-align: center; margin-bottom:20px; }
+.card img { height: 150px; object-fit: cover; }
+footer { background-color: #343a40; color: white; padding: 20px 0; margin-top:50px; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+<div class="container">
+<a class="navbar-brand" href="index.html">FoodExpress</a>
+<div class="collapse navbar-collapse justify-content-end">
+<a href="cart.html" class="btn btn-danger me-2">View Cart</a>
+<a href="index.html" class="btn btn-warning">Home</a>
+</div>
+</div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+<div>
+<h1 id="categoryTitle">Category</h1>
+<p class="lead">Choose your favorite dishes</p>
+</div>
+</section>
+
+<!-- Menu Items -->
+<div class="container my-5">
+<div class="row g-3" id="itemsContainer"></div>
+</div>
+
+<!-- Footer -->
+<footer>
+<div class="container text-center">
+<p>&copy; 2026 FoodExpress. All rights reserved.</p>
+<p><a href="#" class="text-white me-3">Privacy Policy</a> <a href="#" class="text-white">Terms of Service</a></p>
+</div>
+</footer>
+
+<script>
+// Categories and items
+const categories = {
+  "Indian": [
+    {name:"Paneer Butter Masala", price:250, img:"https://imgs.search.brave.com/AVheq_m4lJ3VCk9MZ79igEqVbJtxZOr-E2iq_z7jfl4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/aW5kaWFuaGVhbHRo/eXJlY2lwZXMuY29t/L3dwLWNvbnRlbnQv/dXBsb2Fkcy8yMDIz/LzA3L3BhbmVlci1i/dXR0ZXItbWFzYWxh/LXJlY2lwZS53ZWJw"},
+    {name:"Dal Makhani", price:200, img:"https://imgs.search.brave.com/5nmst5AW8lz8FBCHT3zfaNyQB-NMHP4yROdKhAjMCoo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWcu/ZnJlZXBpay5jb20v/cHJlbWl1bS1waG90/by9kYWwtbWFraGFu/aS1kYWFsLW1ha2hu/aS1pbmRpYW4tbHVu/Y2gtZGlubmVyLWl0/ZW0tc2VydmVkLXdp/dGgtcGxhaW4tcmlj/ZS1idXR0ZXItcm90/aS1jaGFwYXRpLXBh/cmF0aGEtc2FsYWRf/NDY2Njg5LTY3MjUw/LmpwZz9zZW10PWFp/c19oeWJyaWQmdz03/NDAmcT04MA"},
+    {name:"Biryani", price:300, img:"https://imgs.search.brave.com/AehJ_IqrGfa3ggy5ZI032qL0kW0X-PXQhDemM6qc1vo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNjcv/MzM2LzI0MS9zbWFs/bC9hdXRoZW50aWMt/YmlyeWFuaS1yaWNl/LWFuZC1jaGlja2Vu/LXNlcnZlZC1mcmVz/aC1vbi13aGl0ZS1w/bGF0ZS1iaXJ5YW5p/LWZyZWUtcGhvdG8u/anBn"},
+    {name:"Tandoori Roti", price:50, img:"https://imgs.search.brave.com/yaUUzywqhEluF2H00-JpsX8UuRGEKaqkgrb0MYEybGM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/eXVtbXlmb29kcmVj/aXBlcy5jb20vcmVz/b3VyY2VzL3BpY3R1/cmUvb3JnL1RhbmRv/b3JpLVJvdGkuanBn"},
+    {name:"Samosa", price:30, img:"https://imgs.search.brave.com/e9bY3kO40CkB15u4xASg3m0YTgEriXenOWFK62WxA0w/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNzMv/NjM5LzUyMC9zbWFs/bC9ob3QtZnJlc2hs/eS1mcmllZC1zYW1v/c2FzLXJlbGVhc2lu/Zy1hcm9tYXRpYy1z/dGVhbS1pbi1nb2xk/ZW4tbGlnaHQtYS1k/ZWxpY2lvdXMtaGln/aGxpZ2h0LW9mLWlu/ZGlhbi1jdWlzaW5l/LXBob3RvLmpwZw"}
+  ],
+  "Chinese": [
+    {name:"Fried Rice", price:180, img:"https://imgs.search.brave.com/5tREyrehRzpUsa7lgMOnun0VdeDgAmeXb02sEz3iBf0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/c2VyaW91c2VhdHMu/Y29tL3RobWIvQkpq/Q0VEdzlPWmU5NWhw/WnhtTmNEM3JKbkhv/PS8xNTAweDAvZmls/dGVyczpub191cHNj/YWxlKCk6bWF4X2J5/dGVzKDE1MDAwMCk6/c3RyaXBfaWNjKCkv/MjAyMzA1MjktU0VB/LUVnZ0ZyaWVkUmlj/ZS1BbWFuZGFTdWFy/ZXotaGVyby1jOGQ5/NWZiZjY5MzE0YjMx/OGJjMjc5MTU5ZjU4/Mjg4Mi5qcGc"},
+    {name:"Noodles", price:200, img:"https://imgs.search.brave.com/YDGv0pI5n_8TDPvinEJJNexCWwPrByXd8sWOVo8ufmk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wMzAv/NzgzLzg4Ny9zbWFs/bC9hc2lhbi1ub29k/bGUtc291cC1yYW1l/bi1vbi1ib3dsLWFp/LWdlbmVyYXRlZC1w/aG90by5qcGc"},
+    {name:"Manchurian", price:220, img:"https://imgs.search.brave.com/fvbLqZQeDcou8g5XVWhNHsvg_USNAz_FyU0hgjxInVw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jdXJs/eXRhbGVzLmNvbS93/cC1jb250ZW50L3Vw/bG9hZHMvMjAyNS8w/OC9NYW5jaHVyaWFu/LW9yaWdpbi1zdG9y/eS1pbWFnZS5qcGc"},
+    {name:"Spring Roll", price:120, img:"https://imgs.search.brave.com/xIb6yai5Rd0f6rAC3JhVwsWudV9TlZpDUUV6xE-aeNE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNjUv/NDc3LzUzMC9zbWFs/bC9kZWxpY2lvdXMt/ZnJpZWQtc3ByaW5n/LXJvbGxzLXdpdGgt/ZGlwcGluZy1zYXVj/ZS1hc2lhbi1jdWlz/aW5lLWZvb2RncmFw/aHktZGFyay1zbGF0/ZS1iYWNrZ3JvdW5k/LWN1bGluYXJ5LWFy/dC1mcmVlLXBob3Rv/LmpwZWc"},
+    {name:"Chow Mein", price:200, img:"https://imgs.search.brave.com/GJqkF18wo9piA_dpB84YXxFzLafR7DZcgi79RgzpTk8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/b25jZXVwb25hY2hl/Zi5jb20vaW1hZ2Vz/LzIwMjMvMDYvQ2hp/Y2tlbi1DaG93LU1l/aW4tSGVyby03LTc2/MHgxMDEzLmpwZw"}
+  ],
+  "Desserts": [
+    {name:"Gulab Jamun", price:120, img:"https://imgs.search.brave.com/a-_8zQtFdp6pDD3Dgv2Lsbs26HdoI2QcPj6N48G-GD4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdDIu/ZGVwb3NpdHBob3Rv/cy5jb20vNTY1MzYz/OC8xMTQzMy9pLzQ1/MC9kZXBvc2l0cGhv/dG9zXzExNDMzMDE4/MC1zdG9jay1waG90/by1ndWxhYi1qYW11/bi1vci1ndWxhYWIt/amFtdW4uanBn"},
+    {name:"Ice Cream", price:150, img:"https://imgs.search.brave.com/KoHjWOQTyWJRmDWaW9DWt_n4itINETc84AMDdeABa_Y/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzAxLzk0Lzg5LzI0/LzM2MF9GXzE5NDg5/MjQ0OF9vSEpaeGhj/YTN0d2tIbTNBekdp/dVVSaTVtUHRwVlBN/QS5qcGc"},
+    {name:"Brownie", price:180, img:"https://imgs.search.brave.com/bkxw_BR30uvAUoiOp2saxpiLKXhhPAr8cIDLHU7i8do/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvNTE4/MDMyNTkyL3Bob3Rv/L2Jyb3duaWUtZGlz/cGxheS1pbi10cmVu/ZHktY29mZmVlLXNo/b3AuanBnP3M9NjEy/eDYxMiZ3PTAmaz0y/MCZjPVB5MmRfOEhW/eEVxWWlvMUFwc0Fo/UGhpMmdlN2owekJf/OHdFVWdqVndhVXM9"},
+    {name:"Cupcake", price:120, img:"https://imgs.search.brave.com/KkHYqWXtj1wuWWntl_OAdcXBaHg25GX2s7unQals174/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hc3Nl/dHMud2lubmkuaW4v/cHJvZHVjdC9wcmlt/YXJ5LzIwMjIvMy81/ODQyMC5qcGVnP2Rw/cj0xJnc9NDAw"},
+    {name:"Cheesecake", price:200, img:"https://imgs.search.brave.com/XfGTP3ip3bafOKdZy_aqQJb9g8OZ8qyHZWPKQ-HzI-g/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wMjYv/NDMzLzM4MS9zbWFs/bC9jaGVlc2VjYWtl/LWRpc2gtd2l0aC13/aGl0ZS1wbGF0ZS1p/bi13aGl0ZS1iYWNr/Z3JvdW5kLWFpLWdl/bmVyYXRlLWZyZWUt/cGhvdG8uanBn"}
+  ],
+  "Healthy": [
+    {name:"Salad", price:150, img:"https://imgs.search.brave.com/YlnHEoAX_St04hFPcoQNzECQBcMfnGm8XeOuHsclvpw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWcu/ZnJlZXBpay5jb20v/ZnJlZS1waG90by92/ZWdldGFibGVzLXNh/bGFkLXRhYmxlXzIz/LTIxNDg1MTU1MTUu/anBnP3NlbXQ9YWlz/X2h5YnJpZCZ3PTc0/MCZxPTgw"},
+    {name:"Smoothie", price:200, img:"https://imgs.search.brave.com/8FJT53obIha0nt56vSOCrDVE2uTi877xH6k9P2HkOsI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9mcnVp/dC1zbW9vdGhpZXMt/Z2xhc3Nlcy1waW5r/LWJhY2tncm91bmQt/NzIyMDg4MjkuanBn"},
+    {name:"Grilled Veggies", price:220, img:"https://imgs.search.brave.com/SFeaCbKMS8WCvJXCVzafweVxRtkjXFkTrT8ARNpF6ts/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zcHJp/bmtsZWR3aXRoYmFs/YW5jZS5jb20vd3At/Y29udGVudC91cGxv/YWRzLzIwMjMvMDYv/Z3JpbGxlZC12ZWdl/dGFibGUtbWVkbGV5/LTMtMTQ0MHg5NjAu/anBn"},
+    {name:"Fruit Bowl", price:180, img:"https://imgs.search.brave.com/NbMBFgA9oqmbUmlN0jtFLlqEI_bK2jC_TJvibpDVeII/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzkxL2Uz/LzE0LzkxZTMxNGJj/ZTViMWViZWY2Yjll/ZDRiNDY5MWZjMjg4/LmpwZw"},
+    {name:"Protein Shake", price:200, img:"https://imgs.search.brave.com/slnRTtb-VNnw_ZqSd6D_P_rysXl1pCQl93Cp6oyx7hY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/Z2V0cGhhYi5jb20v/Y2RuL3Nob3AvZmls/ZXMvNC40LnBuZz92/PTE3NDM1MDU2MzIm/d2lkdGg9NDIw"}
+  ]
+};
+
+// Get category from URL
+const urlParams = new URLSearchParams(window.location.search);
+const category = urlParams.get('category') || "Indian";
+document.getElementById('categoryTitle').textContent = category;
+
+// Render items
+const container = document.getElementById("itemsContainer");
+categories[category].forEach(item=>{
+    const div = document.createElement("div");
+    div.className = "col-md-4 col-sm-6";
+    div.innerHTML = `
+    <div class="card shadow-sm">
+        <img src="${item.img}" class="card-img-top" alt="${item.name}">
+        <div class="card-body">
+            <h6>${item.name}</h6>
+            <p>₹${item.price}</p>
+            <button class="btn btn-danger" onclick='addToCart(${JSON.stringify(item)})'>Add to Cart</button>
+        </div>
+    </div>`;
+    container.appendChild(div);
+});
+
+// Add to Cart
+function addToCart(item){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let exist = cart.find(i => i.name === item.name);
+    if(exist){
+        exist.quantity += 1;
+    } else {
+        item.quantity = 1;
+        cart.push(item);
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(item.name + " added to cart!");
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodExpress - Order Online</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa; }
+.navbar-brand { font-weight: bold; color: #ff4b2b !important; }
+.hero { background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1350&q=80') no-repeat center center; background-size: cover; height: 70vh; display: flex; align-items: center; justify-content: center; color: white; text-shadow: 2px 2px 5px rgba(0,0,0,0.7); text-align: center; }
+.hero h1 { font-size: 3rem; }
+.category-card img { height: 150px; object-fit: cover; }
+footer { background-color: #343a40; color: white; padding: 20px 0; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+<div class="container">
+<a class="navbar-brand" href="#">FoodExpress</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+<form class="d-flex me-3">
+<input class="form-control me-2" type="search" placeholder="Search for restaurants or dishes">
+<button class="btn btn-outline-danger" type="submit">Search</button>
+</form>
+<a href="login.html" class="btn btn-danger">Login / Signup</a>
+</div>
+</div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+<div>
+<h1>Delicious Food Delivered To You</h1>
+<p class="lead">Order from your favorite restaurants in just a few clicks</p>
+<a href="#categories" class="btn btn-lg btn-warning mt-3">Order Now</a>
+</div>
+</section>
+
+<!-- Categories -->
+<section class="container my-5" id="categories">
+<h2 class="mb-4">Popular Categories</h2>
+<div class="row g-3">
+  <!-- Indian -->
+  <div class="col-md-3 col-sm-6">
+    <a href="menu.html?category=Indian" style="text-decoration:none; color:inherit;">
+      <div class="card category-card">
+        <img src="https://imgs.search.brave.com/YrupS3Jt9LbcIPH7JYb_wfIb0fOCK_sSWZiHZ1zl9Mc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTAw/NTM5MDI1Mi9waG90/by9jaGlja2VuLXRp/a2thLW1hc2FsYS1z/cGljeS1jdXJyeS1t/ZWF0LWZvb2Qtd2l0/aC1yaWNlLWFuZC1u/YWFuLWJyZWFkLmpw/Zz9zPTYxMng2MTIm/dz0wJms9MjAmYz05/dk1RSFFhSFY1UDBl/T01PTC1xVUgwd0RK/VFhaVFVnODhZc3Vr/RjJBdnhJPQ" class="card-img-top" alt="Indian">
+        <div class="card-body text-center"><h5 class="card-title">Indian</h5></div>
+      </div>
+    </a>
+  </div>
+  <!-- Chinese -->
+  <div class="col-md-3 col-sm-6">
+    <a href="menu.html?category=Chinese" style="text-decoration:none; color:inherit;">
+      <div class="card category-card">
+        <img src="https://imgs.search.brave.com/EvA6jQk0eNjGQfrhPBcQfVzp_jj1IAos_emqt2fMJ9Q/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNjUv/Mzc5LzAzMC9zbWFs/bC9jaGluZXNlLW5v/b2RsZXMtYW5kLXNw/cmluZy1yb2xscy13/aXRoLXNhdWNlcy1h/bmQtY2hvcHN0aWNr/cy1vbi1kYXJrLWJh/Y2tncm91bmQtcGhv/dG8uanBn" class="card-img-top" alt="Chinese">
+        <div class="card-body text-center"><h5 class="card-title">Chinese</h5></div>
+      </div>
+    </a>
+  </div>
+  <!-- Desserts -->
+  <div class="col-md-3 col-sm-6">
+    <a href="menu.html?category=Desserts" style="text-decoration:none; color:inherit;">
+      <div class="card category-card">
+        <img src="https://imgs.search.brave.com/SE9r8O79FFXc_NTbqq3QIPSw6KzK-afTzsZWMAyWhv4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/Y2xpcHBpbmdwYXRo/LmluL3dwLWNvbnRl/bnQvdXBsb2Fkcy8y/MDIyLzAyL1VzZS1B/cnRpZmljaWFsLUxp/Z2h0aW5nLndlYnA" class="card-img-top" alt="Desserts">
+        <div class="card-body text-center"><h5 class="card-title">Desserts</h5></div>
+      </div>
+    </a>
+  </div>
+  <!-- Healthy -->
+  <div class="col-md-3 col-sm-6">
+    <a href="menu.html?category=Healthy" style="text-decoration:none; color:inherit;">
+      <div class="card category-card">
+        <img src="https://imgs.search.brave.com/lDJr6Ovd34xDj7hnqabJtG3w8OqPY5YfErPhbWC9qjQ/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMjIw/NjIxMDc4My9waG90/by9sYXJnZS1ncm91/cC1vZi1yYXctZm9v/ZC1mb3ItYS13ZWxs/LWJhbGFuY2VkLWRp/ZXQtaW5jbHVkZXMt/Y2FyYm9oeWRyYXRl/cy1wcm90ZWlucy1h/bmQtZGlldGFyeS53/ZWJwP2E9MSZiPTEm/cz02MTJ4NjEyJnc9/MCZrPTIwJmM9Nmlh/MFZxcVd3OHYwdjhS/RW5tZmN1bGdzOXlu/am9NTVNTY05WaTBX/eFgwWT0" class="card-img-top" alt="Healthy">
+        <div class="card-body text-center"><h5 class="card-title">Healthy</h5></div>
+      </div>
+    </a>
+  </div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer>
+<div class="container text-center">
+<p>&copy; 2026 FoodExpress. All rights reserved.</p>
+<p><a href="#" class="text-white me-3">Privacy Policy</a> <a href="#" class="text-white">Terms of Service</a></p>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

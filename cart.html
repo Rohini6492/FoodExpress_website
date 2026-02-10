@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodExpress - Cart</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa; }
+.navbar-brand { font-weight: bold; color: #ff4b2b !important; }
+.card img { height: 100px; object-fit: cover; }
+footer { background-color: #343a40; color: white; padding: 20px 0; margin-top:50px; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">FoodExpress</a>
+    <div class="collapse navbar-collapse justify-content-end">
+      <a href="menu.html" class="btn btn-danger">Back to Menu</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-5">
+<h2 class="mb-4">Your Cart</h2>
+<div id="cartContainer"></div>
+
+<div class="mt-4 text-end">
+    <h4>Total: ₹<span id="totalPrice">0</span></h4>
+    <button id="placeOrderBtn" class="btn btn-success btn-lg">Place Order</button>
+</div>
+</div>
+
+<footer class="text-center">
+<p>&copy; 2026 FoodExpress. All rights reserved.</p>
+</footer>
+
+<script>
+// Load cart from localStorage
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const cartContainer = document.getElementById("cartContainer");
+const totalPriceEl = document.getElementById("totalPrice");
+
+// Function to render cart
+function renderCart(){
+    cartContainer.innerHTML = "";
+    if(cart.length === 0){
+        cartContainer.innerHTML = "<p>Your cart is empty!</p>";
+        totalPriceEl.innerText = "0";
+        return;
+    }
+
+    let total = 0;
+    cart.forEach((item,index)=>{
+        total += item.price * item.quantity;
+        const div = document.createElement("div");
+        div.className = "card mb-3";
+        div.innerHTML = `
+        <div class="row g-0 align-items-center">
+            <div class="col-md-2">
+                <img src="${item.img}" class="img-fluid rounded-start" alt="${item.name}">
+            </div>
+            <div class="col-md-4">
+                <div class="card-body">
+                    <h5 class="card-title">${item.name}</h5>
+                    <p class="card-text">₹${item.price}</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center">
+                <button class="btn btn-sm btn-secondary me-1" onclick="decreaseQty(${index})">-</button>
+                <span>${item.quantity}</span>
+                <button class="btn btn-sm btn-secondary ms-1" onclick="increaseQty(${index})">+</button>
+            </div>
+            <div class="col-md-2 text-center">
+                <p>₹${item.price * item.quantity}</p>
+            </div>
+            <div class="col-md-1 text-center">
+                <button class="btn btn-sm btn-danger" onclick="removeItem(${index})">&times;</button>
+            </div>
+        </div>`;
+        cartContainer.appendChild(div);
+    });
+    totalPriceEl.innerText = total;
+}
+
+// Functions for quantity and remove
+function increaseQty(index){
+    cart[index].quantity += 1;
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+}
+
+function decreaseQty(index){
+    if(cart[index].quantity > 1){
+        cart[index].quantity -= 1;
+    } else {
+        if(confirm("Remove item from cart?")){
+            cart.splice(index,1);
+        }
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+}
+
+function removeItem(index){
+    if(confirm("Remove item from cart?")){
+        cart.splice(index,1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+    }
+}
+
+// Place Order button
+document.getElementById("placeOrderBtn").addEventListener("click", ()=>{
+    if(cart.length === 0){
+        alert("Your cart is empty!");
+        return;
+    }
+    window.location.href = "checkout.html";
+});
+
+// Initial render
+renderCart();
+</script>
+
+</body>
+</html>
